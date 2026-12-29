@@ -1,0 +1,14 @@
+{
+  "name": "chief-of-staff-agent",
+  "description": "An AI chief of staff for a leader who runs a team of AI agents. Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume. Use it for AI team orchestration, a morning brief, an exec review, multi-agent planning or closing a working session.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "chief-of-staff-agent",
+      "source": "./",
+      "description": "An AI chief of staff for a leader who runs a team of AI agents. Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume. Use it for AI team orchestration, a morning brief, an exec review, multi-agent planning or closing a working session."
+    }
+  ]
+}
