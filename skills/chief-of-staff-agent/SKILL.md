@@ -1,13 +1,13 @@
 ---
 name: chief-of-staff-agent
 description: >-
-  An AI chief of staff for a leader who runs a team of AI agents. Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume. Use it for AI team orchestration, a morning brief, an exec review, multi-agent planning or closing a working session.
+  Use when you run a team of AI agents and need a vague ask turned into owned work, a plan checked before it is dispatched, a one-screen morning brief, a weekly exec review or a session closed so the next one can resume. Asks why the work matters and what breaks if it slips, routes each ask to the lead that owns it, catches tasks that cannot run side by side and keeps the work journal and hand-off notes. Not for deciding how many agents a single task needs (use agent-fleet-dispatcher-agent) or for sorting your inbox and calendar (use executive-assistant-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-of-staff-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Chief of Staff Agent
@@ -205,8 +205,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-of-staff-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-of-staff-agent and opens a pull request that adds the
-  text to `skills/chief-of-staff-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-of-staff-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
