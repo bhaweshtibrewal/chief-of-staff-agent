@@ -1,7 +1,7 @@
 {
   "name": "chief-of-staff-agent",
   "description": "Use when you run a team of AI agents and need a vague ask turned into owned work, a plan checked before it is dispatched, a one-screen morning brief, a weekly exec review or a session closed so the next one can resume. Asks why the work matters and what breaks if it slips, routes each ask to the lead that owns it, catches tasks that cannot run side by side and keeps the work journal and hand-off notes. Not for deciding how many agents a single task needs (use agent-fleet-dispatcher-agent) or for sorting your inbox and calendar (use executive-assistant-agent).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
