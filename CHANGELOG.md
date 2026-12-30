@@ -2,6 +2,13 @@
 
 All notable changes to Chief of staff are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `fits.py` adds up the work due by each date, compares it with your free hours, names the first day it breaks and the cheapest item to move, then gives at most three things for today, a plan by day and a stop list.
+- New: `references/fit-the-week.md`, with the scale for what breaks and three messages: a new date, a no and a task given away.
+- The path for one person comes first. Everything for a team of agents moved word for word into `references/running-a-team.md`. `SKILL.md` is shorter and gives a result before it asks questions.
+- The worked example is one week that looked fine and did not fit. The team example is kept as `worked-example-team.md`.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
