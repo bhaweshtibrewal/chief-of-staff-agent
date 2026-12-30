@@ -130,27 +130,27 @@
 <line x1="1161.1" y1="154.9" x2="1173.4" y2="224.5" stroke="#4FD8C6" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1179.6" y1="82.0" x2="1154.1" y2="112.5" stroke="#4FD8C6" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1179.6" y1="82.0" x2="1161.1" y2="154.9" stroke="#4FD8C6" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1154.1" cy="112.5" r="20" fill="url(#halo)"/>
+<circle cx="1154.1" cy="112.5" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1154.1" cy="112.5" r="4.2" fill="#4FD8C6"/>
-<circle cx="1154.1" cy="112.5" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="1173.4" cy="224.5" r="20" fill="url(#halo)"/>
+<circle cx="1154.1" cy="112.5" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="1173.4" cy="224.5" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1173.4" cy="224.5" r="4.2" fill="#4FD8C6"/>
-<circle cx="1173.4" cy="224.5" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="1158.9" cy="229.4" r="20" fill="url(#halo)"/>
+<circle cx="1173.4" cy="224.5" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="1158.9" cy="229.4" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1158.9" cy="229.4" r="4.2" fill="#4FD8C6"/>
-<circle cx="1158.9" cy="229.4" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="1069.3" cy="247.3" r="20" fill="url(#halo)"/>
+<circle cx="1158.9" cy="229.4" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="1069.3" cy="247.3" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1069.3" cy="247.3" r="4.2" fill="#4FD8C6"/>
-<circle cx="1069.3" cy="247.3" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="855.7" cy="137.1" r="20" fill="url(#halo)"/>
+<circle cx="1069.3" cy="247.3" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="855.7" cy="137.1" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="855.7" cy="137.1" r="4.2" fill="#4FD8C6"/>
-<circle cx="855.7" cy="137.1" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="1161.1" cy="154.9" r="20" fill="url(#halo)"/>
+<circle cx="855.7" cy="137.1" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="1161.1" cy="154.9" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1161.1" cy="154.9" r="4.2" fill="#4FD8C6"/>
-<circle cx="1161.1" cy="154.9" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
-<circle cx="1179.6" cy="82.0" r="20" fill="url(#halo)"/>
+<circle cx="1161.1" cy="154.9" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
+<circle cx="1179.6" cy="82.0" r="20" fill="#4FD8C6" fill-opacity=".14"/>
 <circle cx="1179.6" cy="82.0" r="4.2" fill="#4FD8C6"/>
-<circle cx="1179.6" cy="82.0" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".45"/>
+<circle cx="1179.6" cy="82.0" r="9" fill="none" stroke="#4FD8C6" stroke-opacity=".5"/>
 <circle cx="424.3" cy="348.5" r="0.9" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="969.6" cy="386.2" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1087.0" cy="122.4" r="1.0" fill="#7C776E" fill-opacity=".5"/>
@@ -214,9 +214,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#2A2A31"/>
-<rect x="56" y="52" width="314" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="56" y="52" width="440" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="73" cy="67" r="4.5" fill="#4FD8C6"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  OPERATIONS</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  OPERATIONS</text>
 <text x="53" y="189" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#F6F3EC">Chief of Staff Agent</text>
 <text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">Size and route every ask and write a one-screen morning brief</text>
 <rect x="56.5" y="303.5" width="555" height="41" rx="20" fill="#15151A" stroke="#2A2A31"/>
