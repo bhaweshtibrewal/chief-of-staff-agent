@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief of Staff Agent: Size and route every ask and write a one-screen morning brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief of Staff Agent: Find the day your week breaks while there is still time to move something. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief of Staff Agent: AI agent skill for Claude, ChatGPT and Gemini
@@ -15,13 +15,37 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of fits.py on an invented list: 16h15 of work due by Friday against 14 free hours, the newsletter to move, two things for today, a plan by day, one item with no date and one to stop." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of fits.py on an invented list: 16h15 of work due by Friday against 14 free hours, what to move and two things for today." width="100%"></picture></p>
 
 </div>
 
 **Chief of Staff Agent** is a free, open-source AI agent skill. It turns a brain dump into a week that fits: it adds up the work due by each date, names what has to move, gives three things for today and drafts the message for the rest. With a team of agents it also turns asks into owned work. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>The first day that breaks</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The first day that breaks: a captured run" width="470">
+
+It adds up the work due by each date, compares it with your free hours and names the cheapest thing to move.
+
+<br clear="all">
+
+<h3>Three things for today at most</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Three things for today at most: a captured run" width="470">
+
+The rest of the list is closed until they are done. What nobody waits for goes on a stop list.
+
+<br clear="all">
+
+<h3>The message for a new date</h3>
+
+<img align="right" src="assets/row-3.svg" alt="The message for a new date: quoted from the worked example" width="470">
+
+You get it while asking is still normal, not on the day it is due.
+
+<br clear="all">
 
 **What it won't do:** deciding how many agents a single task needs (use the [Agent Fleet Dispatcher Agent](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent)) or sorting your inbox and calendar (use the [Executive Assistant Agent](https://github.com/bhaweshtibrewal/executive-assistant-agent)).
 
@@ -53,13 +77,15 @@ Both worked examples are in `references/`.
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-The terminal at the top is a captured run of the files in this repo. Nothing in it was edited, long lines are only
-wrapped. To repeat it:
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/chief-of-staff-agent
 cd chief-of-staff-agent/examples
 python3 -I ../skills/chief-of-staff-agent/scripts/fits.py tasks.csv --hours 4 --busy 2026-03-11=2 --today 2026-03-10
+python3 -I ../skills/chief-of-staff-agent/scripts/fits.py tasks.csv --hours 4 --busy 2026-03-11=2 --today 2026-03-10 | grep -E "BREAKS|MOVE"
+python3 -I ../skills/chief-of-staff-agent/scripts/fits.py tasks.csv --hours 4 --busy 2026-03-11=2 --today 2026-03-10 | grep -E "TODAY|STOP"
 ```
 
 </details>
