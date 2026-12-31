@@ -23,21 +23,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Every deadline looks fine. The pile does not</h3>
-
-A chat sorts your list and leaves everything on it. Here a small script adds up the work due by each date and compares it
-with the hours you really have. It names the first day that breaks, the cheapest thing to move and what to do if your
-estimates are too kind. The picture above is a real run on the invented list in `examples/`.
-
-<h3>Three things for today and a stop list</h3>
-
-The rest of the list is closed until the three are done. For each moved date you get a short message to send today,
-while asking is still normal.
-
 **What it won't do:** deciding how many agents a single task needs (use the [Agent Fleet Dispatcher Agent](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent)) or sorting your inbox and calendar (use the [Executive Assistant Agent](https://github.com/bhaweshtibrewal/executive-assistant-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Every deadline looks fine. The pile does not
+
+A chat sorts your list and leaves everything on it. Here a small script adds up the work due by each date and compares it
+with the hours you really have. It names the first day that breaks, the cheapest thing to move and what to do if your
+estimates are too kind. The picture at the top is a real run on the invented list in `examples/`.
+
+### Three things for today and a stop list
+
+The rest of the list is closed until the three are done. For each moved date you get a short message to send today,
+while asking is still normal.
 
 1. **The week that fits.** Rows from a brain dump, the sum for each date, what to move and a plan by day.
 2. **Today.** At most three things and a stop list.
