@@ -2,6 +2,17 @@
 
 All notable changes to Chief of staff are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `fits.py --busy` took negative hours and more than 16 hours a day, and could crash. It now stops with a message.
+- Fixed: `fits.py` read `1h60` as two hours. Minutes after the hours now run from 0 to 59; anything else is named under NOT READ.
+- Fixed: `fits.py --weekend` dropped a day it could not read without a word. It now stops and names it. `--weekend none` means no days off.
+- Fixed: an item with no date that only annoys vanished from the output. It now gets a NO DATE line.
+- New: `--me founder,Asha` counts rows with those names in `who` as your own work.
+- New: an optional `waits` column. A MOVE line then says who to ask for the new date.
+
 ## v0.5.1
 
 - The page has a new title: "Chief of Staff: sort what matters today from what can wait". What it runs in stands in the first line under it.

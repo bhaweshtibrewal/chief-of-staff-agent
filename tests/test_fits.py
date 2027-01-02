@@ -78,3 +78,40 @@ def test_moves_the_cheapest_that_is_enough():
 def test_long_item_with_no_free_day_ends():
     code, out, _ = run(HEAD + "Big,400h,2026-03-20,money,me\n", "--busy", "2026-03-10=0")
     assert code == 0 and "MOVE      Big" in out
+
+
+def test_busy_hours_out_of_range_stop_with_a_message():
+    # Negative busy hours were the only way to reach an empty list in choose_moves (a crash, not a message).
+    for value in ("-3", "20"):
+        code, _, err = run(HEAD + "A,1h,2026-03-10,law,me\n", "--busy", f"2026-03-10={value}")
+        assert code == 2 and "--busy" in err, (value, code, err)
+
+
+def test_minutes_above_59_are_not_read():
+    assert fits.minutes("1h60") is None and fits.minutes("1h59") == 119
+    code, out, _ = run(HEAD + "A,1h60,2026-03-10,law,me\n")
+    assert "NOT READ  line 2 A" in out
+
+
+def test_unknown_weekend_day_stops_and_empty_means_none():
+    code, _, err = run(HEAD + "A,1h,2026-03-10,law,me\n", "--weekend", "saturday,xyz")
+    assert code == 2 and "xyz" in err
+    for value in ("", "none"):
+        assert "FITS" in run(HEAD + "A,17h,2026-03-15,law,me\n", "--weekend", value)[1], value
+
+
+def test_undated_annoys_still_gets_a_place():
+    out = run(HEAD + "Redesign homepage,8h,,annoys,me\n")[1]
+    assert "NO DATE   Redesign homepage" in out
+
+
+def test_me_names_count_against_your_hours():
+    rows = "VAT,3h,2026-03-10,law,founder\nLogo,1h,2026-03-10,annoys,designer\n"
+    code, out, _ = run(HEAD + rows, "--me", "founder,Asha")
+    assert code == 0 and "1 items, 3h00" in out and "1 item(s) belong to somebody else" in out
+
+
+def test_move_names_who_waits():
+    rows = "Slides,4h,2026-03-10,annoys,me,organiser\nTax,3h,2026-03-10,law,me,\n"
+    out = run("item,minutes,due,breaks,who,waits\n" + rows)[1]
+    assert "MOVE      Slides" in out and "Ask organiser" in out

@@ -3,11 +3,12 @@
 
 Usage:
     python3 -I fits.py tasks.csv --hours 5 [--busy 2026-03-12=2,2026-03-13=0] [--today 2026-12-31]
-                       [--weekend sat,sun] [--over 1.5]
+                       [--weekend sat,sun] [--me founder,Asha] [--over 1.5]
 
-Columns: item, minutes, due, breaks. Optional: who, status. Dates are written 2026-12-31, minutes as 90, 2h or 1h30.
+Columns: item, minutes, due, breaks. Optional: who, waits, status. Dates are written 2026-12-31, minutes as 90, 2h or 1h30.
   breaks  what breaks if it is not done: nothing, annoys, customer, money or law
-  who     me (default) or anybody else. Only your own work counts against your hours
+  who     me (default), a name from --me or somebody else. Only your own work counts against your hours
+  waits   who is waiting for it. A MOVE line names them, so the date message goes to the right person
   hours   the hours a day left for this work after calls, mail and meals. Most people write down too many
 
 Each deadline can look fine alone while the pile before it does not fit. The script adds up the work due by each date,
@@ -26,6 +27,7 @@ TOOL = "fits"
 COLUMNS = {
     "item": ("item", "task", "what"), "minutes": ("minutes", "min", "time", "estimate"), "due": ("due", "due date", "deadline"),
     "breaks": ("breaks", "what breaks", "if skipped"), "who": ("who", "owner"), "status": ("status",),
+    "waits": ("waits", "who waits", "waiting", "requester", "for"),
 }
 COST = {"nothing": 0, "annoys": 1, "customer": 2, "money": 3, "law": 4}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -104,7 +106,7 @@ def day_arg(value):
 def minutes(value):
     """90, 1,234.50, 2h, 1.5h, 1h30 or 45 min as minutes. None when it is not a time."""
     text = value.strip().lower().replace(" ", "")
-    m = re.fullmatch(r"(\d+(?:[.,]\d+)?)h(?:ours?|rs?)?(?:(\d{1,2})(?:m|min)?)?", text)
+    m = re.fullmatch(r"(\d+(?:[.,]\d+)?)h(?:ours?|rs?)?(?:([0-5]?\d)(?:m|min)?)?", text)
     if m:
         return float(m[1].replace(",", ".")) * 60 + int(m[2] or 0)
     m = re.fullmatch(r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:m|min|mins|minutes)?", text)
@@ -181,12 +183,18 @@ def main(argv=None):
     ap.add_argument("--busy", default="", help="days with other hours: 2026-03-12=2,2026-03-13=0")
     ap.add_argument("--today", type=day_arg, default=None)
     ap.add_argument("--weekend", default="sat,sun", help="days off, for example fri,sat (default sat,sun)")
+    ap.add_argument("--me", default="", help="other names that mean you in the who column, for example founder,Asha")
     ap.add_argument("--over", type=float, default=1.5, help="second sum with every estimate times this (default 1.5)")
     args = ap.parse_args(argv)
     if not 0 < args.hours <= 16 or args.over < 1:
         fail("--hours must be above 0 and at most 16, --over 1 or more")
     today = args.today or dt.date.today()
-    weekend = {DAYS.index(d) for d in (x.strip().lower()[:3] for x in args.weekend.split(",")) if d in DAYS}
+    weekend = set()
+    for token in filter(None, (x.strip().lower() for x in args.weekend.split(","))):
+        if token != "none" and token[:3] not in DAYS:
+            fail(f"--weekend {token!r} is not a day. Use mon, tue, wed, thu, fri, sat, sun or none")
+        if token != "none":
+            weekend.add(DAYS.index(token[:3]))
     busy = {}
     for part in filter(None, (x.strip() for x in args.busy.split(","))):
         day, _, value = part.partition("=")
@@ -194,6 +202,9 @@ def main(argv=None):
             busy[dt.date.fromisoformat(day)] = float(value) * 60
         except ValueError:
             fail(f"--busy {part!r} is not like 2026-03-12=2")
+        if not 0 <= busy[dt.date.fromisoformat(day)] <= 16 * 60:
+            fail(f"--busy {part!r}: hours on a day must be 0 to 16")
+    me = {"me", "i", "myself"} | {x.strip().lower() for x in args.me.split(",") if x.strip()}
     mine, others, undated, unread = [], 0, [], []
     for row in read_table(args.tasks, COLUMNS, ("item", "minutes", "due", "breaks")):
         if (row.get("status") or "open").lower() in ("done", "dropped"):
@@ -208,7 +219,7 @@ def main(argv=None):
             why.append(f"due {row['due']!r}, use 2026-12-31")
         if why:
             unread.append(f"line {row['_line']} {row['item'][:40]}: {'; '.join(why)}")
-        elif (row.get("who") or "me").lower() not in ("me", "i", "myself"):
+        elif (row.get("who") or "me").lower() not in me:
             others += 1
         elif row["day"] is None:
             undated.append(row)
@@ -231,7 +242,8 @@ def main(argv=None):
     for t in moved:
         cheap = COST[t["breaks"]] < 2
         print(f"MOVE      {t['item']}: {clock(t['min'])}, due {t['day']}, breaks: {t['breaks']}. "
-              + ("Move or drop it today" if cheap else "Nothing cheaper is left. Ask for a new date today, before it is late"))
+              + ("Move or drop it today" if cheap else "Nothing cheaper is left. Ask for a new date today, before it is late")
+              + (f". Ask {t['waits']}" if t.get("waits") else ""))
     over = first_break(keep, room, args.over)
     if keep and over:
         day, need, have = over
@@ -251,7 +263,9 @@ def main(argv=None):
     for t in sorted(undated, key=lambda t: -COST[t["breaks"]]):
         if COST[t["breaks"]] >= 2:
             print(f"NO DATE   {t['item']}: breaks {t['breaks']} and has no day. Work without a day loses to work with one. Set it")
-        elif COST[t["breaks"]] == 0:
+        elif COST[t["breaks"]] == 1:
+            print(f"NO DATE   {t['item']}: only annoys and has no day. Give it a day after the dated work or park it on a later list")
+        else:
             print(f"STOP      {t['item']}: nothing breaks and nobody waits. Take it off the list")
     if others:
         print(f"{others} item(s) belong to somebody else and are not in the sum")

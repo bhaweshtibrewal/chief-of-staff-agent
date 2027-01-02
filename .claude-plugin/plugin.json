@@ -1,7 +1,7 @@
 {
   "name": "chief-of-staff-agent",
   "description": "Use when everything is on your plate at once: paste the brain dump and ask what to do today, whether the week fits, what to drop or how to say no. Also when you run a team of AI agents and need a vague ask turned into owned work, a plan checked before it is dispatched, a one-screen morning brief, a weekly exec review or a session closed so the next one can resume. A small script adds up the work due by each date, compares it with your free hours, names the first day it breaks and the cheapest item to move, then gives at most three things for today and a stop list. Drafts the message that asks for a new date. Not for deciding how many agents a single task needs (use agent-fleet-dispatcher-agent) or for sorting your inbox and calendar (use executive-assistant-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
