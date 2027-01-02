@@ -1,5 +1,5 @@
 {
-  "description": "Chief of Staff Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a brain dump into a week that fits: the first day that breaks, what to move, three things for today and the message for the rest. With a team of agents it also turns asks into owned work. Apache-2.0.",
+  "description": "Chief of Staff Agent: a free, open-source AI agent skill for any AI assistant or agent. It turns a brain dump into a week that fits: the first day that breaks, what to move, three things for today and the message for the rest. With a team of agents it also turns asks into owned work. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/chief-of-staff-agent/",
   "topics": [
     "chief-of-staff",
@@ -12,16 +12,13 @@
     "ai-workforce",
     "delegation",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }

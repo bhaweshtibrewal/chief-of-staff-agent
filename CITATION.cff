@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Chief of Staff Agent"
-abstract: "Chief of Staff Agent: AI chief of staff. It dispatches a team of AI agents for one leader: sizes and routes asks, checks plans, runs reviews and writes a one-screen morning brief. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+abstract: "Chief of Staff Agent: AI chief of staff. It dispatches a team of AI agents for one leader: sizes and routes asks, checks plans, runs reviews and writes a one-screen morning brief. Works in any AI assistant or agent that loads Agent Skills or reads AGENTS.md. Free and open source under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
@@ -18,12 +18,7 @@ keywords:
   - "task routing"
   - "plan review"
   - "subagent dispatcher"
-  - "Claude Code skill for agent teams"
+  - "AI agent skill for agent teams"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
